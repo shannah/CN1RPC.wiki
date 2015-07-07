@@ -1,15 +1,44 @@
-This tutorial will take you step-by-step through the creation of a Codename One client-server project.  
+This tutorial will take you step-by-step through the creation of a Codename One client-server project.  In Part I we will set up a minimal application that includes a Codename One client, and a JavaEE server  - and RPC (remote procedure calls) to communicate back and forth.  In Part II we will extend the app's functionality to implement a basic directory.
+
+I will use NetBeans for this tutorial, but you should be able to use any Eclipse or IntelliJ as well.
 
 = Part I: Creating a Simple App
 
+Our first app will be a simple app that allows the user to enter two numbers and add them together.  Although the addition function could easily take place on the client, we will use to perform the calculation on the server and send the result back to the client.
 
 == Step 1: Create a new Java Web Project
 
+We'll begin by creating a new Java web project in NetBeans.  We will ultimately have two separate Netbeans projects for our app: a client and a server, so we'll create a new directory for the app, and place the "client" and "server" projects inside this directory as subprojects.
+
+----
+$ mkdir /path/to/CN1RPCSample
+$ cd /path/to/CN1RPCSample
+----
+
+Now create our new project of type "Java Web Project" inside Netbeans.  We'll simply call this project "server", so that it is located at `CN1RPCSample/server`.
+
 == Step 2: Create a new Codename One Project
 
-== Step 3: Download & Build CN1RPC
+Now we'll create a new "Codename One Project" in Netbeans.  We'll call this project "client" so that it is lcoated at `CN1RPCSample/client`.
+
+== Step 3: Download CN1RPC
+
+We need to add the CN1RPC library and its dependencies to our server project's compile classpath.
+
+* Download https://github.com/shannah/CN1RPC/raw/master/TestWebApp/lib/cn1rpc-0.1.0-SNAPSHOT.jar[CN1RPC]
+* Download https://github.com/shannah/CN1RPC/raw/master/TestWebApp/lib/javapoet-1.2.0-SNAPSHOT.jar[JavaPoet] (Required by CN1RPC)
+
+Now create a directory named "lib" inside your "server" directory.  Copy both the cn1rpc and javapoet jar files into this directory.
 
 == Step 4: Add CN1RPC to the Server Project
+
+Finally we need to add these jar files to the project classpath.  You can do that by right clicking on the "server" project in the project inspector and select "Properties".
+
+Under "Categories" in the left side, select "Libraries".
+
+Click the "Add Jar/Folder" button on the right side.
+
+Navigate to the "lib" directory and select both of the jar files we copied there.  And click "Choose" with both selected.
 
 == Step 5: Create a `@WebService` Class
 
