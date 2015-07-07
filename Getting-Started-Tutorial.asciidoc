@@ -54,7 +54,7 @@ import com.codename1.ws.annotations.WebService;
 
 @WebService
 public class SampleService {
-    public int add(int a, int b) {
+    public static int add(int a, int b) {
         return a+b;
     }
 }
@@ -85,7 +85,7 @@ import com.codename1.ws.annotations.WebService;
 @WebService
 @CodenameOne(projectPath="../../../client")
 public class SampleService {
-    public int add(int a, int b) {
+    public static int add(int a, int b) {
         return a+b;
     }
 }
