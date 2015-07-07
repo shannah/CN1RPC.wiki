@@ -17,7 +17,7 @@ $ cd /path/to/CN1RPCSample
 
 Now create our new project of type "Java Web Project" inside Netbeans.  We'll simply call this project "server", so that it is located at `CN1RPCSample/server`.
 
-NOTE: There is currently a https://netbeans.org/bugzilla/show_bug.cgi?id=151845[bug] in Netbeans that causes generated sources from annotations to not work correctly in some cases.  You will need to disable the "Compile On Save" feature in your Java Web Project in order to work around this bug.  You can do that by right clicking the server project in the project inspector, and selecting properties.  Then click "Compiling" in the left panel and uncheck the box that says "Compile on Save".
+IMPORTANT: There is currently a https://netbeans.org/bugzilla/show_bug.cgi?id=151845[bug] in Netbeans that causes generated sources from annotations to not work correctly in some cases.  You will need to disable the "Compile On Save" feature in your Java Web Project in order to work around this bug.  You can do that by right clicking the server project in the project inspector, and selecting properties.  Then click "Compiling" in the left panel and uncheck the box that says "Compile on Save".
 
 == Step 2: Create a new Codename One Project
 
@@ -43,6 +43,22 @@ Click the "Add Jar/Folder" button on the right side.
 Navigate to the "lib" directory and select both of the jar files we copied there.  And click "Choose" with both selected.
 
 == Step 5: Create a `@WebService` Class
+
+Now we should be all set to start building our app.  Let's create a new class that we be our web service.  This class can be called anything and can reside in any package.  For the purposes of this tutorial, let's call the class: `com.example.cn1rpcsample.SampleService`, and give it the following content:
+
+[source,java]
+----
+package com.example.cn1rpcsample;
+
+import com.codename1.ws.annotations.WebService;
+
+@WebService
+public class SampleService {
+    public void add(int a, int b) {
+        return a+b;
+    }
+}
+----
 
 == Step 6: Build Server Project & Inspect Output
 
