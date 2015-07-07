@@ -54,7 +54,7 @@ import com.codename1.ws.annotations.WebService;
 
 @WebService
 public class SampleService {
-    public void add(int a, int b) {
+    public int add(int a, int b) {
         return a+b;
     }
 }
