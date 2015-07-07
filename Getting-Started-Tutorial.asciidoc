@@ -72,9 +72,9 @@ In addition to the servlet, the `@WebService` annotation processor generated som
 
 == Step 7: Register Client Project to Receive Generated Client Sources
 
-At this point we have a directory (`build/cn1-client-generated-sources`) with a bunch of classes that need to be included in the client application.  We could just copy them into our client project - and repeat each time we make changes.  We could do that, but there is a better way:  Use the `@CodenameOne` annotation.
+At this point we have a directory (`build/cn1-client-generated-sources`) with a bunch of classes that need to be included in the client application.  We could just copy them into our client project - and repeat each time we make changes.  We could do that, but there is a better way:  Use the `exports` attribute of the `@WebService` annotation.
 
-The `@CodenameOne` annotation includes an attribute `projectPath` that specifies the path to the client codename one project.  This annotation can be added to any class in the server project.  We'll add it to our `SampleService` class as follows:
+The `exports` attribute specifies the path(s) to the client codename one project(s) that will be consuming this web service. We'll add it to our `SampleService` class as follows:
 
 [source,java]
 ----
@@ -82,8 +82,7 @@ package com.example.cn1rpcsample;
 
 import com.codename1.ws.annotations.WebService;
 
-@WebService
-@CodenameOne(projectPath="../../../client")
+@WebService(exports={"../../../client"})
 public class SampleService {
     public static int add(int a, int b) {
         return a+b;
@@ -91,7 +90,7 @@ public class SampleService {
 }
 ----
 
-This tells the annotation processor that the "client" project is located 3 directories up from the server's "source root" directory, in a directory named "client".  The `projectPath` can also take an absolute path, but the project will be more portable if it refers to the client project at a location relative to itself.
+This tells the annotation processor that the "client" project is located 3 directories up from the server's "source root" directory, in a directory named "client".  The path can also be an absolute path, but the project will be more portable if it refers to the client project at a location relative to itself.
 
 Now, try building the server project.  You should notice that the `SampleServiceProxy` class now appears as one of the classes in the client project.
 
