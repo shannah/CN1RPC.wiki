@@ -1,0 +1,32 @@
+This tutorial will take you step-by-step through the creation of a Codename One client-server project.  
+
+= Part I: Creating a Simple App
+
+
+== Step 1: Create a new Java Web Project
+
+== Step 2: Create a new Codename One Project
+
+== Step 3: Download & Build CN1RPC
+
+== Step 4: Add CN1RPC to the Server Project
+
+== Step 5: Create a `@WebService` Class
+
+== Step 6: Build Server Project & Inspect Output
+
+== Step 7: Register Client Project to Receive Generated Client Sources
+
+== Step 8: Implement Client
+
+== Step 9: Test Client App
+
+= Part 2: Build a Searchable Directory
+
+== Step 1: Create a `Person` Class
+
+== Step 2: Implement Directory Search on Server
+
+== Step 3: Implement Client Directory App
+
+== Step 4: Build & Test Client App
