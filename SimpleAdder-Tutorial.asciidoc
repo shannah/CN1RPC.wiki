@@ -109,3 +109,35 @@ We begin by creating a new java class for this.  In Netbeans we will expand the 
 
 image::https://cloud.githubusercontent.com/assets/2677562/8610252/a78eaac6-2664-11e5-9657-8135c64b33b6.png[New java class]
 
+In the "New Class" dialog we'll enter the fully qualified name for the class "com.codename1.demos.adder.SimpleAdder" as shown below.
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610269/d4352f8c-2664-11e5-9f36-1c495b56fe24.png[New class dialog]
+
+And click "Finish".
+
+Then enter the following contents for the class in the editor:
+
+[source,java]
+----
+package com.codename1.demos.adder;
+
+import com.codename1.ws.annotations.WebService;
+
+@WebService(exports="../../../adder-client")
+public class SimpleAdder {
+    public static int addInts(int a, int b) {
+        return a+b;
+    }
+}
+----
+
+Some explanations:
+
+1. The `@WebService` annotation is a magic annotation that allows this class to be used as a web service.  More on that in a moment.
+2. The `exports="../../../adder-client"` will result in client files being automatically generated to serve as a proxy for this server and installed in our client project.  The "../../../adder-client" string is a relative path from the server's source root directory to the client project so that Javac knows where to install the client files.
+3. We defined the single static method `addInts` which will be automatically published over HTTP so that it can be used as a web service. The `@WebService` annotation results in all **public static** methods being published in this way.  If you want to make a method in this class that is not published as a web service, simply make them non-public or non-static.
+
+If you save this file you should notice that it has already added a file named "SimpleAdderProxy.java" to your client project:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610333/ae0fc7a8-2665-11e5-8f99-a225a216380a.png[SimpleAdderProxy added]
+
