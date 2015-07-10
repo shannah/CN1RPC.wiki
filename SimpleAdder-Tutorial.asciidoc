@@ -141,3 +141,138 @@ If you save this file you should notice that it has already added a file named "
 
 image::https://cloud.githubusercontent.com/assets/2677562/8610333/ae0fc7a8-2665-11e5-8f99-a225a216380a.png[SimpleAdderProxy added]
 
+== Step 5: Call the Web Service from the Client
+
+Now that the client project has the `SimpleAdderProxy` class, it can call the web service directly.  Let's open the `AdderClient.java` file in the client project.  At first it will just include the standard Hello World content.
+
+Add the following method:
+
+[source,java]
+----
+    public int showAdditionResult() throws IOException {
+        SimpleAdderProxy proxy = new SimpleAdderProxy("http://localhost:8080/adder-server");
+        return proxy.addInts(2, 3);
+        
+    }
+----
+
+This instantiates our proxy.  The argument is the URL to where the server app will be deployed on our development instance of Glass Fish.  This code should be fairly self explanatory.  
+
+NOTE:  The proxy uses `invokeAndBlock` under the covers, making it safe to call on the EDT.
+
+And update the start method to show the result of this addition.
+
+[source,java]
+----
+    public void start() {
+        if(current != null){
+            current.show();
+            return;
+        }
+        Form hi = new Form("Hi World");
+        hi.addComponent(new Label("Hi World"));
+        try {
+            hi.addComponent(new Label("The result is "+showAdditionResult()));
+        } catch (IOException ex) {
+            Log.e(ex);
+        }
+        hi.show();
+    }
+----
+
+Here, we just add a label that shows the result of the addition.
+
+The full AdderClient class after these modifications looks like:
+
+[source,java]
+----
+package com.codename1.demos.adder;
+
+
+import com.codename1.io.Log;
+import com.codename1.ui.Display;
+import com.codename1.ui.Form;
+import com.codename1.ui.Label;
+import com.codename1.ui.plaf.UIManager;
+import com.codename1.ui.util.Resources;
+import java.io.IOException;
+
+
+public class AdderClient {
+
+    private Form current;
+
+    public void init(Object context) {
+        try {
+            Resources theme = Resources.openLayered("/theme");
+            UIManager.getInstance().setThemeProps(theme.getTheme(theme.getThemeResourceNames()[0]));
+        } catch(IOException e){
+            e.printStackTrace();
+        }
+        // Pro users - uncomment this code to get crash reports sent to you automatically
+        /*Display.getInstance().addEdtErrorHandler(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                evt.consume();
+                Log.p("Exception in AppName version " + Display.getInstance().getProperty("AppVersion", "Unknown"));
+                Log.p("OS " + Display.getInstance().getPlatformName());
+                Log.p("Error " + evt.getSource());
+                Log.p("Current Form " + Display.getInstance().getCurrent().getName());
+                Log.e((Throwable)evt.getSource());
+                Log.sendLog();
+            }
+        });*/
+    }
+    
+    public void start() {
+        if(current != null){
+            current.show();
+            return;
+        }
+        Form hi = new Form("Hi World");
+        hi.addComponent(new Label("Hi World"));
+        try {
+            hi.addComponent(new Label("The result is "+showAdditionResult()));
+        } catch (IOException ex) {
+            Log.e(ex);
+        }
+        hi.show();
+    }
+
+    public void stop() {
+        current = Display.getInstance().getCurrent();
+    }
+    
+    public void destroy() {
+    }
+    
+    public int showAdditionResult() throws IOException {
+        SimpleAdderProxy proxy = new SimpleAdderProxy("http://localhost:8080/adder-server");
+        return proxy.addInts(2, 3);
+        
+    }
+}
+----
+
+Step 6: Deploy the Server App
+
+In Netbeans we can deploy the app on GlassFish by simply clicking the "Run" button (or right click on the "adder-server" project and select "Run".
+
+Step 7: Run the Client App
+
+Once the server is running, we can test our client app in the Codename One simulator.  We can do this also by just running the "adder-client" project in Netbeans.  The result should look something like:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8611897/eb117266-267c-11e5-83e4-f814b07f710c.png[Codename One Simulator]
+
+== Troubleshooting
+
+If your client project didn't work as expected (Murphy's law), run through this checklist:
+
+1. Make sure your server project has "Compile on Save" disabled.
+2. Try to Clean Build, then run the Server project.  If it is successful, the server project should automatically open your system web browser to a placeholder index page.
+3. Try to clean build the client project.
+
+== Ready for Something Harder
+
+This was about the simplest client-server app that we can build.  But you'll probably need to do some more complex things, such as passing POJOs (plain-old-java objects) as parameters and return values rather than simple primitive types.
+
+The next tutorial shows how to build a more complex application.
