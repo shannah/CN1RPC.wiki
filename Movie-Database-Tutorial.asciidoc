@@ -32,7 +32,7 @@ import com.codename1.ws.annotations.Externalizable
 
 @Externalizable
 public class Movie {
-    int movieId;
+    int id;
     String name;
     int year;
     String synopsis;
@@ -180,6 +180,8 @@ And we'll create a method to prepopulate it with dummy data.
 
 [source,java]
 ----
+private static int idCounter = 1;
+
 private static ArrayList<Movie> db() {
     if (db == null) {
         db = new ArrayList<Movie>();
@@ -191,9 +193,10 @@ private static ArrayList<Movie> db() {
             "The Fast and the Furious",  1997, "A cop goes under cover with car racers",
             "Point Break", 1989, "A cop goes under cover with surfers"
         };
-
+       
         for (int i=0; i<vals.length; i+=3) {
             Movie m = factory.create(Movie.class);
+            m.setId(idCounter++);
             m.setName((String)vals[i]);
             m.setYear((int)vals[i+1]);
             m.setSynopsis((String)vals[i+2]);
@@ -221,3 +224,30 @@ public static FindMoviesResponse findMovies(FindMoviesRequest request) {
     return response;
 }
 ----
+
+=== Update Movies
+
+[source,java]
+----
+public static UpdateMovieResponse updateMovie(UpdateMovieRequest request) {
+    int id = request.getMovie().getId();
+    UpdateMovieResponse response = factory.create(UpdateMovieResponse.class);
+    synchronized(db()) {
+        int len = db().size();
+        for (int i=0; i<len; i++) {
+            Movie m = db().get(i);
+            if (m.getId() == id) {
+                db().set(i, request.getMovie());
+                response.setCode(UpdateMovieResponse.CODE_SUCCESS);
+                response.setMovie(request.getMovie());
+                response.setMessage("Successfully updated database");
+                return response;
+            }
+        }
+    }
+
+    response.setCode(UpdateMovieResponse.CODE_ERROR);
+    response.setMessage("Failed to update movie.  Could not find movie with same ID");
+    return response;
+    
+}
