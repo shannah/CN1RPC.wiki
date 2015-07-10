@@ -32,6 +32,7 @@ import com.codename1.ws.annotations.Externalizable
 
 @Externalizable
 public class Movie {
+    int movieId;
     String name;
     Date releaseDate;
     String synopsis;
@@ -60,7 +61,7 @@ E.g.  Suppose we wanted to change the `findMovie()` method to take other search 
 
 For the next step (designing the WebService API) we will assume Response and Request classes for all inputs and outputs... We'll flesh out the contents of those classes in the next step.
 
-Step 4: Creating the Web Service
+== Step 4: Creating the Web Service API
 
 Our web service class will look like:
 
@@ -85,5 +86,67 @@ public class MovieService {
 }
 ----
 
+== Step 5: Implementing Request and Response Classes
 
+[source,java]
+----
+@Externalizable
+public class FindMoviesRequest {
+    String pattern;
+    // getters and setters
+}
+
+
+[source,java]
+----
+@Externalizable
+public class FindMoviesResponse {
+    Movie[] results;
+
+    // setters and getters
+}
+----
+
+[source,java]
+----
+@Externalizable
+public class UpdateMovieRequest {
+    Movie movie;
+}
+----
+
+[source,java]
+----
+@Externalizable
+public class UpdateMovieResponse {
+    public static final int CODE_ERROR=500;
+    public static final int CODE_SUCCESS=200;
+    int code;
+    String message;
+    Movie movie;
+    // getters and setters
+}
+----
+
+[source,java]
+----
+@Externalizable
+public class InsertMovieRequest {
+    Movie movie;
+}
+----
+
+[source,java]
+----
+@Externalizable
+public class InsertMovieResponse {
+    public static final int CODE_ERROR=500;
+    public static final int CODE_SUCCESS=200;
+    int code;
+    String message;
+    Movie movie;
+
+    // getters and setters
+}
+----
 
