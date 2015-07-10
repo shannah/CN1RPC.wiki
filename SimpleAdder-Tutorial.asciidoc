@@ -4,6 +4,8 @@ This tutorial will show you how to build the most basic of client-server applica
 1. A Java Web Project for the server
 2. A Codename One project for the client.
 
+You can view or download the full source of the project in this tutorial https://github.com/shannah/CN1RPC-demos/tree/master/adder-tutorial[here], or https://github.com/shannah/CN1RPC-demos/tree/master/adder-tutorial-maven[here for the maven version].
+
 == Screencast
 
 You can watch this 6.5 minute screencast of this tutorial, and follow along with the written tutorial if you like.
