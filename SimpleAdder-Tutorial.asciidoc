@@ -1,3 +1,5 @@
+video::ehHkFye9iBk[youtube]
+
 This tutorial will show you how to build the most basic of client-server applications using CN1RPC.  The application will consist of two projects:
 
 1. A Java Web Project for the server
