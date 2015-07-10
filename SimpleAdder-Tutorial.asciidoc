@@ -29,4 +29,13 @@ Now set the project directory to be the "adder-tutorial" directory that we creat
 
 image::https://cloud.githubusercontent.com/assets/2677562/8609925/754c6084-2660-11e5-85f5-7a9c7a72c03e.png[Server project settings]
 
+And click next.  The next form asks you to set up your development server settings.  You could use any Java server, but in this example, I'll use GlassFish 4.1, and deployment context matching the server project name "/adder-server", as shown below:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8609949/bccc8290-2660-11e5-826b-0c0224d22565.png[Server settings]
+
+Then click next.  The last form of the wizard just asks which frameworks you want to use.  We won't select any frameworks since this is such a simple app.
+
+image::https://cloud.githubusercontent.com/assets/2677562/8609974/071e69d0-2661-11e5-95b4-a034e18913cd.png[Frameworks panel]
+
+And click "Finish"
 
