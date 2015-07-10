@@ -1,5 +1,9 @@
 In this tutorial, we'll create a Codename One client-server application for a movie database.  The application will allow the user to search for movies by title, view and edit movie details, and add new movies.  We will use the CN1RPC library for all communication between the server and the client.
 
+== Video Tutorial
+
+You can watch the screencast for this tutorial http://youtu.be/B4lMYLtge1s[here].
+
 == Project Sources
 
 You can view or download the actual project from this tutorial https://github.com/shannah/CN1RPC-demos/tree/master/movie-database-tutorial[here].
@@ -514,4 +518,3 @@ image::https://cloud.githubusercontent.com/assets/2677562/8629594/5b8eb122-2711-
 **Succesfully Saved Movie**
 
 image::https://cloud.githubusercontent.com/assets/2677562/8629600/6cc37248-2711-11e5-968e-c9c099485596.png[Successfully saved]
-
