@@ -13,6 +13,7 @@ You can watch this 6.5 minute screencast of this tutorial, and follow along with
 ++++
 
 If you want to see the same tutorial (greatly truncated with no voice over) using a Maven project, see http://youtu.be/IckTG6lfvw8[this screencast].
+
 == Project Layout
 
 We will create a parent folder to store the two projects:
