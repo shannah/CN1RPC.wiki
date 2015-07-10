@@ -73,4 +73,10 @@ And click "Next".  Enter the project settings as shown below.  You could pick yo
 
 image::https://cloud.githubusercontent.com/assets/2677562/8610102/b682a2d2-2662-11e5-961d-28d7ec3eb484.png[Codename One project settings 2]
 
+Click "Finish".
+
+At this point your project explorer should look something like this with both your client and server projects listed:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610117/e7a45cde-2662-11e5-8326-7aa5913695e5.png[Project explorer with client and server projects]
+
 
