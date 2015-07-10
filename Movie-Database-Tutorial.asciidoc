@@ -95,7 +95,7 @@ public class FindMoviesRequest {
     String pattern;
     // getters and setters
 }
-
+----
 
 [source,java]
 ----
