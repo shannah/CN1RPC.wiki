@@ -251,3 +251,104 @@ public static UpdateMovieResponse updateMovie(UpdateMovieRequest request) {
     return response;
     
 }
+----
+
+=== Insert Movies
+
+[source,java]
+----
+public static InsertMovieResponse updateMovie(InsertMovieRequest request) {
+    Movie movie = request.getMovie();
+    synchronized(db()) {
+        movie.setId(idCounter++);
+        db().add(movie);
+    }
+    InsertMovieResponse response = factory.create(InsertMovieResponse.class);
+    response.setCode(UpdateMovieResponse.CODE_SUCCESS);
+    response.setMovie(movie);
+    response.setMessage("Movie updated successfully");
+    return response;
+    
+}
+----
+
+== Step 7: Implementing the Client
+
+Now that we have completed our server project, we can focus our attention on the client project.  Begin by opening the main class you have for your client project (i.e. the one with `init()` and `start()` etc...).  We need to create three forms:
+
+1. Movie List
+2. Movie Edit Form
+3. Movie details
+
+First, let's add some member variables to our class to retain state:
+
+[source,java]
+----
+// A stack to keep track of the navigation of our forms.
+private LinkedList<Form> formStack = new LinkedList<Form>();
+
+private Movie currentMovie;
+private List<Movie> foundSet = new ArrayList<Movie>();
+
+// The web service proxy
+private MovieServiceProxy movieService;
+----
+
+=== Inside the init() method
+
+We need to initialize our movie service proxy.  We'll do this in the `init()` method:
+
+[source,java]
+----
+movieService = new MovieServiceProxy("http://localhost:8080/movie-database-server");
+----
+
+=== The Movie List Form
+
+[source,java]
+----
+public void showMovieList() {
+    final Form f = new Form();
+    formStack.push(f);
+    f.setLayout(new BorderLayout());
+    
+    final TextField searchField = new TextField();
+    
+    searchField.setHint("Search for Movie");
+    f.addComponent(BorderLayout.NORTH, searchField);
+
+    final Container moviesPanel = new Container();
+    moviesPanel.setLayout(new BoxLayout(BoxLayout.VERTICAL));
+    
+    updateMoviesPanel(moviesPanel);
+
+    searchField.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+            try {
+                FindMoviesRequest request = movieService.create(FindMoviesRequest.class);
+                request.setPattern(searchField.getText());
+                FindMoviesResponse response = movieService.findMovies(request);
+                foundSet.clear();
+                foundSet.addAll(Arrays.asList(response.getResults()));
+                updateMoviesPanel(moviesPanel);
+            } catch (IOException ex) {
+               Log.e(ex);
+            }
+        }
+    });
+}
+
+private void updateMoviesPanel(Container panel) {
+    panel.removeAll();
+    for (final Movie m : foundSet) {
+        Button l = new Button(m.getName());
+        l.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                currentMovie = m;
+                showMovieDetails();
+            }
+        });
+        panel.addComponent(l);
+    }
+}
+----
