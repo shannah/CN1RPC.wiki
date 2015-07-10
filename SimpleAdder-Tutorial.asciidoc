@@ -21,4 +21,12 @@ Select "File" > "New Project" in Netbeans.
 
 image::https://cloud.githubusercontent.com/assets/2677562/8609880/ec9cc3aa-265f-11e5-9623-b1b21be94a5a.png[File New Project]
 
+In the "New Project" panel, select "Java Web Project".
+
+image::https://cloud.githubusercontent.com/assets/2677562/8609903/35beb962-2660-11e5-99a5-0911f1f022fb.png[Java Web Project]
+
+Now set the project directory to be the "adder-tutorial" directory that we created for this project, and the project name to be "adder-server", as shown below:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8609925/754c6084-2660-11e5-85f5-7a9c7a72c03e.png[Server project settings]
+
 
