@@ -39,3 +39,8 @@ image::https://cloud.githubusercontent.com/assets/2677562/8609974/071e69d0-2661-
 
 And click "Finish"
 
+Once the wizard finishes generating the base project, you should see the project listed in the Projects explorer on the left.  The first things we need to do is disable "Compile on Save" as this feature tends to break code generation with annotations.
+
+Right click the "adder-server" item in the project explorer, and select "Properties" from the context menu:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610008/8402e886-2661-11e5-8ba6-368d0afc802c.png[Select project properties]
