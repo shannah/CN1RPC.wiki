@@ -79,4 +79,33 @@ At this point your project explorer should look something like this with both yo
 
 image::https://cloud.githubusercontent.com/assets/2677562/8610117/e7a45cde-2662-11e5-8326-7aa5913695e5.png[Project explorer with client and server projects]
 
+== Step 3: Add CN1RPC Library to Server Project
+
+Download the https://github.com/shannah/CN1RPC/raw/master/TestWebApp/lib/cn1rpc-0.1.0-SNAPSHOT.jar[CN1RPC] and https://github.com/shannah/CN1RPC/raw/master/TestWebApp/lib/javapoet-1.2.0-SNAPSHOT.jar[Java Poet] jars and copy them into your server project's "lib" directory.
+
+NOTE: The links in this tutorial may be old, so you should check the https://github.com/shannah/CN1RPC/releases[Releases page] for the latest download links.
+
+Once in your adder-server/lib directory, you should add the jars to your project class path.
+
+So right click on the "adder-server" item in the project inspector and select "Properties" again.
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610183/bfdce4fe-2663-11e5-9c5d-b4b8fe90cd8f.png[Select server properties]
+
+Select "Libraries" on the left menu of the dialog, and click the "Add Jar/Folder" button on the right:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610191/e16e0b8e-2663-11e5-83f2-91f5bc142a85.png[Libraries panel to add jar folder]
+
+This will open a dialog to select the two jar files that we downloaded.  Navigate in this file dialog and select both jar files:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610211/2a118bfe-2664-11e5-98c7-e5f23bd1aed1.png[Select jar files in file dialog]
+
+Once these are selected, you can click "OK" and exit the properties panel.  Our project should now have all of the dependencies that we need.  We can proceed to creating our web service.
+
+== Step 4: Create a Web Service
+
+Now we are going to create our web service on the server.  This is just a POJO with a public static method for doing addition.  
+
+We begin by creating a new java class for this.  In Netbeans we will expand the "Source Packages" node under our "adder-server" node in the project explorer, right click on the "<default package>" package, and select "New" > "Java Class" as shown below:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610252/a78eaac6-2664-11e5-9657-8135c64b33b6.png[New java class]
 
