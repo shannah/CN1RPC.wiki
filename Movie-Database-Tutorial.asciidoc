@@ -487,3 +487,31 @@ public void showEditForm() {
     f.show();
 }
 ----
+
+== Step 8: Test the App
+
+* Build the server project
+* Run the server project
+* Run the client project
+
+**The Movie List Form**
+
+image::https://cloud.githubusercontent.com/assets/2677562/8629454/61495a96-2710-11e5-8356-ee11c945bf26.png[Movie list form]
+
+**Search for "Top Gun"**
+
+image::https://cloud.githubusercontent.com/assets/2677562/8629456/75261f0e-2710-11e5-8ffe-e802666570ed.png[Top Gun results]
+
+
+**Movie Details**
+
+image::https://cloud.githubusercontent.com/assets/2677562/8629579/3d98ee9e-2711-11e5-9efa-a954291b1447.png[Top Gun details view]
+
+**Edit Movie Form**
+
+image::https://cloud.githubusercontent.com/assets/2677562/8629594/5b8eb122-2711-11e5-88fe-329b5eabe3a0.png[Edit movie form]
+
+**Succesfully Saved Movie**
+
+image::https://cloud.githubusercontent.com/assets/2677562/8629600/6cc37248-2711-11e5-968e-c9c099485596.png[Successfully saved]
+
