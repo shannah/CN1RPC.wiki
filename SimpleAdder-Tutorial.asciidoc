@@ -44,3 +44,33 @@ Once the wizard finishes generating the base project, you should see the project
 Right click the "adder-server" item in the project explorer, and select "Properties" from the context menu:
 
 image::https://cloud.githubusercontent.com/assets/2677562/8610008/8402e886-2661-11e5-8ba6-368d0afc802c.png[Select project properties]
+
+Select "Compile" from the left side of the properties dialog, and uncheck the "Compile on Save" box:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610032/adc47fd6-2661-11e5-9308-bc40255b0c85.png[Disable compile-on-save]
+
+Press "OK" when done.
+
+The server project is now created.
+
+== Step 2: Create the Client Project
+
+The client project will be a Codename One project.  So once again select "New Project" from the "File" menu.
+
+image::https://cloud.githubusercontent.com/assets/2677562/8609880/ec9cc3aa-265f-11e5-9623-b1b21be94a5a.png[File New Project]
+
+In the "New Project" dialog, select "Codename One Project":
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610071/28cd492e-2662-11e5-8fe2-cc66439b7f83.png[Select codename one project]
+
+And click "Next"
+
+For the project name enter "adder-client" and place it in the same "adder-tutorial" directory that we placed the server project in:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610076/4be066c6-2662-11e5-933e-ea67c046e082.png[Codename One project settings]
+
+And click "Next".  Enter the project settings as shown below.  You could pick your own package name, main class name, theme, and template, but this is *my* tutorial, so we'll go with my selections here:
+
+image::https://cloud.githubusercontent.com/assets/2677562/8610102/b682a2d2-2662-11e5-961d-28d7ec3eb484.png[Codename One project settings 2]
+
+
