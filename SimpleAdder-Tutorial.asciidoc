@@ -1,10 +1,16 @@
-++++
-<a href="http://google.com"><img src="https://cloud.githubusercontent.com/assets/2677562/8609880/ec9cc3aa-265f-11e5-9623-b1b21be94a5a.png"/></a>
-++++
+
 This tutorial will show you how to build the most basic of client-server applications using CN1RPC.  The application will consist of two projects:
 
 1. A Java Web Project for the server
 2. A Codename One project for the client.
+
+== Screencast
+
+You can watch this 6.5 minute screencast of this tutorial, and follow along with the written tutorial if you like.
+
+++++
+<a href="https://youtu.be/ehHkFye9iBk"><img src="https://cloud.githubusercontent.com/assets/2677562/8613528/f7458cf8-2694-11e5-95b1-d78c91d7840c.png"/></a>
+++++
 
 == Project Layout
 
