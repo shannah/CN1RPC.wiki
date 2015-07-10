@@ -34,7 +34,7 @@ import com.codename1.ws.annotations.Externalizable
 public class Movie {
     int movieId;
     String name;
-    Date releaseDate;
+    int year;
     String synopsis;
     
     //... add getters and setters here
@@ -150,3 +150,74 @@ public class InsertMovieResponse {
 }
 ----
 
+== Step 6: Implementing Web Service Methods
+
+Now that we have all of our foundation classes created, let's work on the implementation of our web service.
+
+In order to cut some corners, we're not going to use a real database for our movies.  We're just going to use an in-memory array-list to store all of the movies.  Of course all of our changes will be lost whenever the web service class is unloaded and reloaded which could happen at any time.  But it will suffice for our demonstration purposes here.
+
+So our database will just look like:
+
+[source,java]
+----
+private static ArrayList<Movie> db;
+----
+
+And for convenience we will create a new `ExternalizableFactory` object that will be used to 
+instantiate all of our Externalizable objects.  The `ExternalizableFactory` class is automatically generated inside 
+any package that contains `@Externalizable` classes.  It can be used to instantiate these classes.
+
+WARNING: You can't just instantiate an Externalizable class with `new MyClass()`.  The class itself does not
+implement the `com.codename1.io.Externalizable` interface which is required to be passed as parameters in a 
+web service.  The `ExternalizableFactory` will instead instantiate a subclass that does implement the proper
+serialization.
+
+[source,java]
+----
+private static ExternalizableFactory factory = new ExternalizableFactory();
+
+And we'll create a method to prepopulate it with dummy data.
+
+[source,java]
+----
+private static ArrayList<Movie> db() {
+    if (db == null) {
+        db = new ArrayList<Movie>();
+        
+        Object[] vals = new Object[]{
+            "Top Gun", 1986, "A fighter pilot goes to school",
+            "Rocky", 1977, "A boxer gets his shot at the title",
+            "Lethal Weapon", 1987, "Two cops fight bad guys",
+            "The Fast and the Furious",  1997, "A cop goes under cover with car racers",
+            "Point Break", 1989, "A cop goes under cover with surfers"
+        };
+
+        for (int i=0; i<vals.length; i+=3) {
+            Movie m = factory.create(Movie.class);
+            m.setName((String)vals[i]);
+            m.setYear((int)vals[i+1]);
+            m.setSynopsis((String)vals[i+2]);
+            db.add(m);
+        }
+    }
+    return db;
+}
+
+----
+
+=== FindMovies
+
+[source,java]
+----
+public static FindMoviesResponse findMovies(FindMoviesRequest request) {
+    ArrayList<Movie> out = new ArrayList<Movie>();
+    for (Movie m : db()) {
+        if (m.getName().contains(request.getPattern())) {
+            out.add(m);
+        }
+    }
+    FindMoviesResponse response = factory.create(FindMoviesResponse.class);
+    response.setResults(out.toArray(new Movie[out.size()]);
+    return response;
+}
+----
