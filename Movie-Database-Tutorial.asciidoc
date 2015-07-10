@@ -287,7 +287,7 @@ First, let's add some member variables to our class to retain state:
 // A stack to keep track of the navigation of our forms.
 private LinkedList<Form> formStack = new LinkedList<Form>();
 
-private Movie currentMovie;
+private Movie currentMovie, currentlyEditing;
 private List<Movie> foundSet = new ArrayList<Movie>();
 
 // The web service proxy
@@ -308,7 +308,7 @@ movieService = new MovieServiceProxy("http://localhost:8080/movie-database-serve
 [source,java]
 ----
 public void showMovieList() {
-    final Form f = new Form();
+    final Form f = new Form("Movies");
     formStack.push(f);
     f.setLayout(new BorderLayout());
     
@@ -336,6 +336,8 @@ public void showMovieList() {
             }
         }
     });
+    f.addComponent(BorderLayout.CENTER, moviesPanel);
+    f.show();
 }
 
 private void updateMoviesPanel(Container panel) {
@@ -350,5 +352,120 @@ private void updateMoviesPanel(Container panel) {
         });
         panel.addComponent(l);
     }
+}
+----
+
+=== Movie Details Form
+
+[source,java]
+----
+public void showMovieDetails() {
+    Form f = new Form(currentMovie.getName());
+    formStack.push(f);
+    f.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
+    f.addComponent(new Label("Name"));
+    f.addComponent(new SpanLabel(currentMovie.getName()));
+    f.addComponent(new Label("Year"));
+    f.addComponent(new Label(""+currentMovie.getYear()));
+    f.addComponent(new Label("Synopsis:"));
+    f.addComponent(new SpanLabel(currentMovie.getSynopsis());
+    
+    f.setBackCommand(new Command("Movies") {
+        public void actionPerformed(ActionEvent e) {
+            Form self = formStack.pop();
+            formStack.peek().showBack();
+        }
+    });
+
+    f.addCommand(new Command("Edit") {
+        currentlyEditing = currentMovie;
+        showEditForm();
+    });
+
+    f.show();
+}
+----
+
+=== Movie Edit Form
+
+[source,java]
+----
+public void showEditForm() {
+    String formName = currentlyEditing.getId() > 0 ? 
+        ("Edit "+currentlyEditing.getName()) : "Insert New Movie";
+    Form f = new Form(formName);
+    formStack.push(f);
+    f.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
+    if (currentlyEditing.getId() > 0) {
+        f.addComponent(new Label("Movie ID"));
+        f.addComponent(new Label(""+currentlyEditing.getId()));
+    }
+    f.addComponent(new Label("Name"));
+    final TextField nameField = new TextField();
+    nameField.setText(currentlyEditing.getName());
+    f.addComponent(nameField);
+    
+    f.addComponent(new Label("Year"));
+    final TextField yearField = new TextField();
+    yearField.setText(currentlyEditing.getYear()+"");
+    f.addComponent(yearField);
+
+    f.addComponent(new Label("Synopsis"));
+    final TextArea synopsisField = new TextArea();
+    synopsisField.setText(currentlyEditing.getSynopsis());
+    f.addComponent(synopsisField);
+
+    f.addComponent(new Button(new Command("Save") {
+        public void actionPerformed(ActionEvent e) {
+            currentlyEditing.setName(nameField.getText());
+            currentlyEditing.setSynopsis(synopsisField.getText());
+            try {
+                currentlyEditing.setYear(Integer.parseInt(yearField.getText()));
+            } catch (Throwable t) { Log.e(t);}
+            if (currentlyEditing.getId() > 0) {
+                // Already have an ID. This is an update.
+                UpdateMovieRequest request = movieService.create(UpdateMovieRequest.class);
+                request.setMovie(currentlyEditing);
+                UpdateMovieResponse response = null;
+                try {
+                    response = movieService.updateMovie(request);
+                } catch (IOException ex) {
+                    Dialog.show("Save failed", "Failed to save movie due to a network error: "+ex.getMessage(), "OK", "Cancel");
+                    return;
+                }
+                if (response.getCode() == UpdateMovieResponse.CODE_SUCCESS) {
+                    currentlyEditing = response.getMovie();
+                    Dialog.show("Saved", "Movie was saved successfully", "OK", "Cancel");
+                    // Go back to the view form
+                    formStack.pop();
+                    formStack.peek().showBack();
+                } else {
+                    Dialog.show("Failed", response.getMessage(), "OK", "Cancel");
+                }
+            } else {
+                // This is an insert
+                
+                InsertMovieRequest request = movieService.create(InsertMovieRequest.class);
+                request.setMovie(currentlyEditing);
+                InsertMovieResponse response = null;
+                try {
+                    response = movieService.insertMovie(request);
+                } catch (IOException ex) {
+                    Dialog.show("Save failed", "Failed to save movie due to a network error: "+ex.getMessage(), "OK", "Cancel");
+                    return;
+                }
+                if (response.getCode() == InsertMovieResponse.CODE_SUCCESS) {
+                    currentlyEditing = response.getMovie();
+                    Dialog.show("Saved", "Movie was saved successfully", "OK", "Cancel");
+                    // Go back to the view form
+                    foundSet.add(currentlyEditing);
+                    formStack.pop();
+                    formStack.peek().showBack();
+                } else {
+                    Dialog.show("Failed", response.getMessage(), "OK", "Cancel");
+                }
+            }
+        }
+    }));
 }
 ----
