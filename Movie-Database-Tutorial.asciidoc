@@ -175,7 +175,7 @@ serialization.
 [source,java]
 ----
 private static ExternalizableFactory factory = new ExternalizableFactory();
-
+----
 And we'll create a method to prepopulate it with dummy data.
 
 [source,java]
