@@ -290,4 +290,4 @@ If your client project didn't work as expected (Murphy's law), run through this 
 
 This was about the simplest client-server app that we can build.  But you'll probably need to do some more complex things, such as passing POJOs (plain-old-java objects) as parameters and return values rather than simple primitive types.
 
-The next tutorial shows how to build a more complex application.
+See the link:Movie-Database-Tutorial[Movie Database Tutorial] to learn how to pass POJOs as parameters to your web service.
