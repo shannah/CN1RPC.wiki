@@ -71,7 +71,188 @@ version "1".  In the context of mobile apps, you might need to support clients w
 
 So what's the solution?  **Web Service Versioning**
 
+=== Web Service Versioning
 
+The `@WebService` annotation also has a `version` attribute that allows you to mark its version.  When the proxy makes requests to the web service, it sends version of the proxy along with the request.  You can retrieve the client's version for a particular RPC call by adding a parameter to your webservice method of type `com.codename1.ws.WebServiceContext` as follows:
 
+[source,java]
+----
+@WebService(version=2)
+public class MyService {
 
+  public static Person getPersonForId(int id, WebServiceContext context) {
+    if (context.getClientVersion() == 1) {
+        // The calling client is still using version 1 of the web service API
+    }
+    ...
 
+    Person out = context.create(Person.class); // Creates a Person object that is compatible with client version.
+
+    ...
+    return out;
+  }
+}
+----
+
+NOTE: The `WebServiceContext` parameter doesn't affect the API of the proxy class.  I.e. The proxy method will still
+be `getPersonForId(int)`.  It will automatically send the version along with the request and will be provided to your web service on the server side.
+
+We used two methods in the above example:
+
+1. `getClientVersion()` : This allows us to see what version of the web service the client used for this request.  Notice that this is the *WebService* version.  **NOT the `Person` class version**.  We'll discuss how the WebService version is related to the `Person` version in a moment.
+2. `create(Class)` : This is a factory method that will create instances of Externalizable classes that are compatible with the client version.  It basically wraps `ExternalizableFactory` and uses the client version to instantiate objects with the correct version.
+
+=== WebService version vs Externalizable version
+
+Each Externalizable class can have its own versioning numbers.  These are independent of each other and of the WebService version.  When a client makes an RPC request it wouldn't be practical for the client to provide all of the different version numbers of all of the Externalizable classes that it might receive so it only sends the `WebService` version as part of the request.  When the server is instantiating Externalizable objects that are meant to be sent back to the client, it needs to know what version the client supports for that Externalizable class, so it looks up the corresponding version based on the version of the WebService that the client has.
+
+**So How Does the Server Know Which Version of an Externalizable Class corresponds with a past version of the WebService?**
+
+Every time you compile a `@WebService` class, it generates a `VersionsFor` class in the same source directory as teh web service class.  The naming convention is as follows:
+
+For a web service class named "Foo" with version "X", the corresponding VersionsFor class will be named "FooVersionsForX".  This class contains a single static method `int getVersionFor(Class cls)` which returns the version of a Class `cls` that corresponded with the latest build of the WebService for version `X`.
+
+==== Example
+
+Consider Our PersonClass
+
+[source,java]
+----
+@Externalizable(version=2)
+public class Person {
+
+...
+}
+----
+
+and a web service  MyService
+
+[source,java]
+----
+@WebService(version=3)
+public class MyService {
+...
+}
+----
+
+On compile, javac would create the following class in the same directory as `MyService.java`.  Named `MyServiceVersionsFor3.java`:
+
+[source,java]
+----
+class MyServiceVersionsFor3 {
+    // returns the version of a given class that corresponds with MyService version 3
+    int getVersionFor(Class cls) {
+        ...
+    }
+}
+----
+
+NOTE: You never need to use this class directly.  It is used by `the WebServiceContext.create()` method to automatically generate objects of the correct version for clients.
+
+Although this class is automatically generated, you should not treat it as such.  You should add this to version control and maintain it going forward.  When you increment the `MyService` version number it will stop generating this class, and start generating `MyServiceVersionsFor4`, `MyServiceVersionsFor5`, etc...  And it will need this class in the future in order to be able to talk to clients that are still on version 3.
+
+== Step By Step: Modifying an an Externalizable Class
+
+The order in which you update versions is very important.  If for instance, if you deploy version "X" of a web service to a client, you should increment the version of the WebService in your project immediately so that changes you make to Externalizables don't get incorrectly associated with the already deployed web service version.
+
+So:
+
+=== Step 1: Increment the Web Service Version
+
+e.g.
+
+Change
+
+[source,java]
+----
+@WebService(version=3)
+...
+----
+
+to
+
+[source,java]
+----
+@WebService(version=4)
+...
+----
+
+Immediately after you deploy version 3 in such a way that you need to be able to support version 3 clients.
+
+=== Step 2: Copy the field definitions of the Externalizable class
+
+Before modifying the field definitions or orderings of the Externalizable class, copy the current definitions in a `VersionX` internal class where `X` is the previous version.  Then increment the `version` attribute of the `@Externalizable` annotation on the class.
+
+E.g. If we want to add a `bio` field to `Person`, we first do this:
+
+[source,java]
+----
+@Externalizable(version=3)
+class Person {
+    String name;
+    int weight;
+    Date dob;
+
+    class Version1 {
+        String name;
+        int weight;
+    }
+
+    class Version2 {
+        String name;
+        int weight;
+        Date dob;
+    }
+}
+----
+
+(I.e. we copied the fields of `Person` into a new internal class `Version2`, then incremented the `version` attribute to "3").
+
+Now we can add the "bio" field:
+
+[source,java]
+----
+@Externalizable(version=3)
+class Person {
+    String name;
+    int weight;
+    Date dob;
+    String bio;
+
+    class Version1 {
+        String name;
+        int weight;
+    }
+
+    class Version2 {
+        String name;
+        int weight;
+        Date dob;
+    }
+}
+----
+
+=== Step 3: Optionally add `WebServiceContext` parameter
+
+If your web service needs to return `Person` objects to clients, then you should add a `context` parameter to your
+method and use the context's `create()` method rather than the ExternalizableFactory directly because it will be able to produce objects with the correct version for the client.  E.g.
+
+[source,java]
+----
+public static Person findPersonById(int id, WebServiceContext context) {
+    Person p = context.create(Person.class);
+    p.setName("Steve");
+    p.setBio("Some text);
+    return p;
+}
+----
+
+WARNING:  IN the example above, if the client is using version 2 or older of `Person` it won't receive the "bio" field.  If this is important, then you might want to check the client version and return an error in that case.  E.g.
+
+[source,java]
+----
+if (context.getClientVersion() < 3) {
+    // some error... our API didn't give us the ability to return an error here
+    // better to use a wrapper response object than returning the object directly.
+}
+----
