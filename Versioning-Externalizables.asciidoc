@@ -22,7 +22,7 @@ class Person {
 
 The server is updated and deployed - but what about all of your existing client apps that are still using the old version of `Person`.  The bad news is that the app will break because the client will be sending a different serialization format than the server is expecting to receive. 
 
-=== The Solution: Versioning
+== The Solution: Versioning
 
 The `@Externalizable` annotation supports the `version` attribute.  If it is omitted, then the default version number is `1`.  In addition you can declare `Version` internal classes that define the field structure of your class at a particular version.
 
@@ -47,4 +47,31 @@ What this says is:
 
 1. The current version of the class is "2".
 2. The `Version1` class specifies what the field structure was like for version "1" of the class so that it knows how deal with data that originated from that version.
+
+== Instantiating Versioned Objects
+
+The `ExternalizableFactory` class (that is generated for each package that includes at least one `@Externalizable` class) has a `create()` method that takes a 2nd parameter.  This second parameter allows you to specify which version of the object you wish to create.  E.g.
+
+[source,java]
+----
+ExternalizableFactory factory = new ExternalizableFactory();
+Person p = factory.create(Person.class); 
+    // Creates a person with the current version (in our case "2").
+
+Person p2 = factory.create(Person.class, 1);
+    // Creates a person with version 1.  
+    // This object will use the serialization format for version "1" when writing
+    // to a DataOutpuStream (i.e. when sent over the network).
+----
+
+== Client Version Mismatches
+
+Consider the situation where the server's Person class is on version "2" and the client still includes
+version "1".  In the context of mobile apps, you might need to support clients with class versions that date back several months or years.  You can't just send the client a new version of the class, unfortunately, and if you serialize a "Person" with the new serialization format, the old version of the class won't know how to decode it.
+
+So what's the solution?  **Web Service Versioning**
+
+
+
+
 
